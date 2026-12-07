@@ -61,3 +61,43 @@ plot(RelHum~date_time, data = humidity, type="l", col="blue",
 # There is a relationship between the two plots and this code crates a scatter to compare them.
 plot(RelHum~Tair, data = humidity, 
      xlab="Temperature (degrees C)", ylab="Relative humidity (%)")
+
+# They have us do same for Pvap
+plot(Pvap~Tair, data = humidity, 
+     xlab="Temperature (degrees C)", ylab="Vapour Pressure")
+
+# Now we do some prettifying called standardising the data using formula
+# z = x - mu/rho
+# R has a function to do this though
+
+humidity$Tair_std <- scale(humidity$Tair)
+humidity$RelHum_std <- scale(humidity$RelHum)
+humidity$Pvap_std <-scale(humidity$Pvap)
+
+# Now we plot same
+plot(Tair_std~date_time, data = humidity, type="l", col = "darkred", lty=3,lwd=1.5,
+     xlab = "Date (2025)", ylab = "Standarised value")
+
+lines(RelHum_std~date_time, data = humidity, col = "blue",lty=2,lwd=1.5)
+
+# Use relative humidity with - value which makes it more useful visually as we can see the 
+# inverse relationship between humidity and temperature
+plot(Tair_std~date_time, data = humidity, type="l", col = "darkred", lty=3,lwd=1.5,
+     xlab = "Date (2025)", ylab = "Standarised value")
+
+lines(-RelHum_std~date_time, data = humidity, col = "blue",lty=2,lwd=1.5)
+
+# Do same for air temperature vs vapour pressure. I am going to cheat though and copy their solution
+#plot air temperature. Expand y axis to -3 to 3. 
+plot(Tair_std~date_time, data = humidity, type="l", col = "darkred", lty=3,lwd=1.5,
+     xlab = "Date (2025)", ylab = "Standarised value", ylim=c(-3,3))
+
+#plot inverse relative humidity
+lines(-RelHum_std~date_time, data = humidity, col = "blue",lty=2,lwd=1.5)
+
+#plot vapour pressure
+lines(Pvap_std~date_time, data = humidity, col = "orange",lty=1)
+
+
+
+
