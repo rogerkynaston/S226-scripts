@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 
 # This is the code from tutorial 8
-humidity <- read.csv("data/humidity.csv")
+humidity <- read.csv("/Volumes/kynastonnas/roger/OU/S226/scripts/S226-scripts/data/humidity.csv")
 
 # Check the file contents
 str(humidity)
@@ -10,7 +10,6 @@ str(humidity)
 # This code does the same
 # note the use of read_csv which allows us to do the formatting.
 
-library(readr)
 library(readr)
 humidity <- read_csv("data/humidity.csv", 
     col_types = cols(date_time = col_datetime(format = "%d/%m/%Y %H:%M")))
