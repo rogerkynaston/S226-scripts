@@ -1,4 +1,5 @@
 #!/usr/bin/env Rscript
+install.packages("readr")
 
 # This is the code from tutorial 8
 humidity <- read.csv("/Volumes/kynastonnas/roger/OU/S226/scripts/S226-scripts/data/humidity.csv")
@@ -11,11 +12,11 @@ str(humidity)
 # note the use of read_csv which allows us to do the formatting.
 
 library(readr)
+
 humidity <- read_csv("data/humidity.csv", 
     col_types = cols(date_time = col_datetime(format = "%d/%m/%Y %H:%M")))
 
 # now if we do a str it is different
-str(humiditys)
 
 str(humidity)
 
